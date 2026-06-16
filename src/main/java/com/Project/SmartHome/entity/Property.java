@@ -2,67 +2,43 @@ package com.Project.SmartHome.entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.util.List;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
-@Entity(name="properties")
+@Entity
+@Table(name = "properties")
 public class Property {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "vendor_id", nullable = false)
     private Long vendorId;
-
-    @Column(nullable = false)
     private String title;
-
-    @Column(nullable = false, unique = true)
     private String slug;
-
+    
     @Column(columnDefinition = "TEXT")
     private String description;
-
-    @Column(name = "property_type")
+    
     private String propertyType;
-
     private String address;
     private String city;
-
-    @Column(name = "zip_code")
-    private String zipCode;
-
-    @Column(precision = 10, scale = 8)
-    private BigDecimal latitude;
-
-    @Column(precision = 11, scale = 8)
-    private BigDecimal longitude;
-
-    @Column(name = "price_per_night", nullable = false, precision = 10, scale = 2)
+    private String zipCode;       
+    private Double latitude;      
+    private Double longitude;     
     private BigDecimal pricePerNight;
-
-    @Column(name = "max_guests")
     private Integer maxGuests;
 
     @Enumerated(EnumType.STRING)
     private PropertyStatus status;
 
-    @Column(name = "created_at", updatable = false)
-    private LocalDateTime createdAt;
+    // 👈 নতুন যুক্ত করা অংশ: ইমেজের রিলেশনশিপ
+    @OneToMany(mappedBy = "property", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JsonManagedReference
+    private List<PropertyImage> images;
 
-    @Column(name = "updated_at")
-    private LocalDateTime updatedAt;
 
-    @PrePersist
-    protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        updatedAt = LocalDateTime.now();
-    }
-
+    // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -90,11 +66,11 @@ public class Property {
     public String getZipCode() { return zipCode; }
     public void setZipCode(String zipCode) { this.zipCode = zipCode; }
 
-    public BigDecimal getLatitude() { return latitude; }
-    public void setLatitude(BigDecimal latitude) { this.latitude = latitude; }
+    public Double getLatitude() { return latitude; }
+    public void setLatitude(Double latitude) { this.latitude = latitude; }
 
-    public BigDecimal getLongitude() { return longitude; }
-    public void setLongitude(BigDecimal longitude) { this.longitude = longitude; }
+    public Double getLongitude() { return longitude; }
+    public void setLongitude(Double longitude) { this.longitude = longitude; }
 
     public BigDecimal getPricePerNight() { return pricePerNight; }
     public void setPricePerNight(BigDecimal pricePerNight) { this.pricePerNight = pricePerNight; }
@@ -105,9 +81,7 @@ public class Property {
     public PropertyStatus getStatus() { return status; }
     public void setStatus(PropertyStatus status) { this.status = status; }
 
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
-
-    public LocalDateTime getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+    // 👈 ইমেজের জন্য Getter এবং Setter
+    public List<PropertyImage> getImages() { return images; }
+    public void setImages(List<PropertyImage> images) { this.images = images; }
 }

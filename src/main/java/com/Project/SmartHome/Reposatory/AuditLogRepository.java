@@ -1,4 +1,4 @@
-package com.Project.SmartHome.Repository;
+package com.Project.SmartHome.Reposatory;
 
 import com.Project.SmartHome.entity.AuditLog;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -8,5 +8,6 @@ import java.util.List;
 @Repository
 public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
     List<AuditLog> findByUserId(Long userId);
+
     List<AuditLog> findByEntityTypeAndEntityId(String entityType, Long entityId);
 }

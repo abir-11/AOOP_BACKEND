@@ -12,7 +12,9 @@ public class BookingDto {
     private BigDecimal basePrice;
     private BigDecimal platformFee;
     private BigDecimal totalPrice;
-
+    private String specialRequests;
+    public String getSpecialRequests() { return specialRequests; }
+    public void setSpecialRequests(String specialRequests) { this.specialRequests = specialRequests; }
     public Long getCustomerId() { return customerId; }
     public void setCustomerId(Long customerId) { this.customerId = customerId; }
 
